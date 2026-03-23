@@ -1,0 +1,96 @@
+========================================================================
+Basic declaration
+========================================================================
+
+my_decl = {
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Multiple declarations
+========================================================================
+
+decl_one = {
+	key_a = value_a
+}
+
+decl_two = {
+	key_b = value_b
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))))
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Declaration with multiple key-value pairs
+========================================================================
+
+my_decl = {
+	key_one = value_one
+	key_two = value_two
+	key_three = value_three
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Declaration name with underscores
+========================================================================
+
+my_long_declaration_name = {
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))

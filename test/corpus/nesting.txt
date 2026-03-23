@@ -1,0 +1,161 @@
+========================================================================
+Two levels of nesting
+========================================================================
+
+decl = {
+	outer = {
+		inner = val
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Three levels of nesting
+========================================================================
+
+decl = {
+	level_one = {
+		level_two = {
+			level_three = val
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word))))))))))))
+
+========================================================================
+Sibling nested blocks
+========================================================================
+
+decl = {
+	block_a = {
+		key_a = val_a
+	}
+	block_b = {
+		key_b = val_b
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word))))))
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Mixed nesting with flat values
+========================================================================
+
+decl = {
+	flat_key = flat_val
+	nested = {
+		inner_key = inner_val
+	}
+	another_flat = 42
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word))))))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Deep nesting with comments
+========================================================================
+
+decl = {
+	# outer comment
+	modifier = {
+		# inner comment
+		effect = {
+			key = value
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (comment)
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (comment)
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word))))))))))))

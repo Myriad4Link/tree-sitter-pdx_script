@@ -35,7 +35,7 @@ export default grammar({
 
     key_value: $ => seq(
       field("key", $.word),
-      "=",
+      choice("=", ">", "<"),
       field("value", $.value),
     ),
 
@@ -54,6 +54,6 @@ export default grammar({
       "]",
     ),
 
-    word: () => /[^\s{}\[\]()=#"-]+/,
+    word: () => /[^\s{}\[\]()=#"<>]+/,
   },
 });

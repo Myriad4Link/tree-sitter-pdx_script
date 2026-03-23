@@ -1,0 +1,260 @@
+========================================================================
+Word value
+========================================================================
+
+decl = {
+	key = my_value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Quoted string value
+========================================================================
+
+decl = {
+	key = "hello world"
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (quoted_string))))))
+
+========================================================================
+Localisation key value
+========================================================================
+
+decl = {
+	key = [LOC_KEY]
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (localisation_key
+            (word)))))))
+
+========================================================================
+Block value
+========================================================================
+
+decl = {
+	key = {
+		inner = val
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Mixed value types
+========================================================================
+
+decl = {
+	name = "quoted"
+	flag = yes
+	label = [MY_LOC]
+	nested = {
+		k = v
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (quoted_string)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (localisation_key
+            (word))))
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Integer value
+========================================================================
+
+decl = {
+	count = 42
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Decimal value
+========================================================================
+
+decl = {
+	rate = 0.05
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Negative decimal value
+========================================================================
+
+decl = {
+	modifier = {
+		political_power_gain = -0.05
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Negative integer value
+========================================================================
+
+decl = {
+	modifier = {
+		army_bonus = -1
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Positive integer value
+========================================================================
+
+decl = {
+	modifier = {
+		army_bonus = 1
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+Yes and no values
+========================================================================
+
+decl = {
+	enabled = yes
+	visible = no
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))

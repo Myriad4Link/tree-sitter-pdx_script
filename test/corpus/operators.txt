@@ -1,0 +1,186 @@
+========================================================================
+Equals operator
+========================================================================
+
+decl = {
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Greater-than operator
+========================================================================
+
+decl = {
+	human_attitude > 6
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Less-than operator
+========================================================================
+
+decl = {
+	num_factories < 10
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Greater-than with negative value
+========================================================================
+
+decl = {
+	human_attitude > -1
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Less-than with negative value
+========================================================================
+
+decl = {
+	human_attitude < -1
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+No space before equals
+========================================================================
+
+decl = {
+	modifier=  {
+		value = 1
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))))))))
+
+========================================================================
+No space around equals
+========================================================================
+
+decl = {
+	key=val
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+No space before negative value
+========================================================================
+
+decl = {
+	key=-0.05
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Mixed operators in one block
+========================================================================
+
+decl = {
+	trigger_one = 5
+	trigger_two > 10
+	trigger_three < 20
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))

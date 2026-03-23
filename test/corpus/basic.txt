@@ -1,0 +1,18 @@
+========================================================================
+Basic declaration
+========================================================================
+
+my_decl = {
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))

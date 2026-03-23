@@ -1,0 +1,298 @@
+========================================================================
+Modifier block with negative values
+========================================================================
+
+ideas = {
+	country_idea = {
+		modifier = {
+			political_power_factor = -0.1
+			stability_weekly_factor = 0.001
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word)))
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word))))))))))))
+
+========================================================================
+Trigger with greater-than operator
+========================================================================
+
+trigger = {
+	human_attitude > 6
+	num_factories < 10
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+HOI4 idea structure
+========================================================================
+
+ideas = {
+	country = {
+		my_idea = {
+			removal_cost = -1
+			picture = my_picture
+			modifier = {
+				political_power_gain = -0.05
+				consumer_goods_factor = -0.15
+			}
+			allowed = {
+				always = yes
+			}
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word)))
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word)))
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (block
+                        (key_value
+                          key: (word)
+                          value: (value
+                            (word)))
+                        (key_value
+                          key: (word)
+                          value: (value
+                            (word))))))
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (block
+                        (key_value
+                          key: (word)
+                          value: (value
+                            (word)))))))))))))))
+
+========================================================================
+Mixed negative and positive modifiers
+========================================================================
+
+modifier = {
+	production_speed_buildings_factor = 0.1
+	army_attack_factor = -0.05
+	army_defence_factor = 0.05
+	consumer_goods_factor = -0.15
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+GUI-style nested structure
+========================================================================
+
+guiTypes = {
+	containerWindowType = {
+		name = "my_container"
+		visible = no
+		position = {
+			x = 0
+			y = 0
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (quoted_string)))
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word)))
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word))))))))))))
+
+========================================================================
+Trigger with negative threshold
+========================================================================
+
+trigger = {
+	human_attitude > -1
+	human_attitude < -5
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Focus tree structure
+========================================================================
+
+focus_tree = {
+	id = my_focus_tree
+	country = {
+		factor = 0
+	}
+	focus = {
+		id = my_focus
+		icon = my_icon
+		x = 1
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_political_power = 150
+		}
+	}
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word))))))
+      (key_value
+        key: (word)
+        value: (value
+          (block
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (word)))
+            (key_value
+              key: (word)
+              value: (value
+                (block
+                  (key_value
+                    key: (word)
+                    value: (value
+                      (word))))))))))))

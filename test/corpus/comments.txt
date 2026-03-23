@@ -1,0 +1,169 @@
+========================================================================
+Comment only file
+========================================================================
+
+# This is a comment
+
+---
+
+(source_file
+  (comment))
+
+========================================================================
+Comment before declaration
+========================================================================
+
+# header comment
+decl = {
+	key = value
+}
+
+---
+
+(source_file
+  (comment)
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Comment after declaration
+========================================================================
+
+decl = {
+	key = value
+}
+
+# trailing comment
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))))
+  (comment))
+
+========================================================================
+Comment inside block
+========================================================================
+
+decl = {
+	# inner comment
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (comment)
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Comment between key-values
+========================================================================
+
+decl = {
+	key_a = value_a
+	# separator comment
+	key_b = value_b
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (comment)
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Comment at end of block
+========================================================================
+
+decl = {
+	key = value
+	# end comment
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (comment))))
+
+========================================================================
+Multiple comments
+========================================================================
+
+# comment one
+# comment two
+decl = {
+	# comment three
+	key = value
+	# comment four
+}
+
+---
+
+(source_file
+  (comment)
+  (comment)
+  (declaration
+    name: (word)
+    value: (block
+      (comment)
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (comment))))
+
+========================================================================
+Comment with special characters
+========================================================================
+
+# comment with symbols: {} [] () = #
+decl = {
+	key = value
+}
+
+---
+
+(source_file
+  (comment)
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))

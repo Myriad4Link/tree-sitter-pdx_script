@@ -1,0 +1,226 @@
+========================================================================
+Tab indentation
+========================================================================
+
+decl = {
+		key_with_tab = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Space indentation
+========================================================================
+
+decl = {
+        key_with_spaces = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Mixed tab and space indentation
+========================================================================
+
+decl = {
+		key_tab = val_a
+        key_space = val_b
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Empty quoted string produces error
+========================================================================
+
+decl = {
+	key = ""
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (ERROR
+        (word)))))
+
+========================================================================
+Quoted string with spaces and symbols
+========================================================================
+
+decl = {
+	desc = "This has spaces, symbols: +*& and more"
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (quoted_string))))))
+
+========================================================================
+Word with special characters
+========================================================================
+
+decl = {
+	key = value!excl
+	path = some/path
+	compound = thing.thing2
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word)))
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Declaration name with dots and dashes
+========================================================================
+
+my.mod.name = {
+	key = value
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Word starting with exclamation mark
+========================================================================
+
+decl = {
+	key = !important
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Multiple empty lines
+========================================================================
+
+decl = {
+
+
+	key = value
+
+
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Very long word token
+========================================================================
+
+decl = {
+	very_long_key_name_with_many_underscores = another_very_long_value_name_here
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (word))))))
+
+========================================================================
+Localisation key with underscores
+========================================================================
+
+decl = {
+	label = [MY_LOCALISATION_KEY]
+}
+
+---
+
+(source_file
+  (declaration
+    name: (word)
+    value: (block
+      (key_value
+        key: (word)
+        value: (value
+          (localisation_key
+            (word)))))))
