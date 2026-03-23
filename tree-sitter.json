@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "pdx_script",
+      "camelcase": "PDXScript",
+      "title": "PDXScript",
+      "scope": "source.pdx_script",
+      "file-types": [
+        "txt",
+        "gui"
+      ],
+      "injection-regex": "^pdx_script$",
+      "class-name": "TreeSitterPdxScript"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "PdxScript grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Myriad4Link",
+        "email": "mydisano.therme@gmail.com",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/Myriad4Link/tree-sitter-pdx_script",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}
